@@ -234,9 +234,11 @@ a {
     display: none;
     flex-direction: column;
     justify-content: space-between;
-    width: 26px;
-    height: 20px;
+    align-items: center;
+    width: 50px;
+    height: 44px;
     padding: 12px;
+    box-sizing: border-box;
     background: none;
     border: none;
     cursor: pointer;
@@ -244,6 +246,7 @@ a {
 
 .menu-toggle span {
     display: block;
+    width: 26px;
     height: 3px;
     background: rgb(19, 19, 19);
     border-radius: 2px;
