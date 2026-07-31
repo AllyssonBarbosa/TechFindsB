@@ -1,6 +1,7 @@
 {%load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,9 +15,9 @@
     <div id="container">
         <div id="banner">
             <img src="{% static 'produtos/img/banner.png'%}" alt="Banner">
-                    
+
         </div>
-        
+
         <div class="menu-horizontal">
             <button class="menu-toggle" aria-label="Abrir menu" id="menuToggle">
                 <span></span><span></span><span></span>
@@ -34,63 +35,71 @@
                 <li class="{% if categoria_atual == 'gadgets' %}ativo{% endif %}">
                     <a href="{% url 'index_categoria' 'gadgets' %}">Gadgets</a>
                 </li>
-                    <li class="{% if categoria_atual == 'outros' %}ativo{% endif %}">
-                        <a href="{% url 'index_categoria' 'outros' %}">Outros</a>
-                    </li>
-                    
-                    <form class="busca-container" method="get" action="{% if categoria_atual %}{% url 'index_categoria' categoria_atual %}{% else %}{% url 'index' %}{% endif %}">
-                        <input class="input-busca" type="text" name="busca" placeholder="Pesquisar" value="{{busca_atual}}">
-                        <button type="submit" class="btn-busca" aria-label="Pesquisar">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-                    </form>
-                    
-                    <div class="redes-sociais">
-                        <a href="https://www.instagram.com/techfindsb?igsh=MW1sdnlsMWcyYmc5Yg%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@techfindsb?_r=1&_t=ZS-98RH4hEadq1" target="_blank" aria-label="TikTok">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                    </div>
-                </ul>
-            </div>
-            
-            <div class="lista-produtos">
-                <ul>
-                    {%for produto in produtos%}
-                    <li>
-                        <div class="imagem-produto-wrapper">
-                            <img src="{{produto.imagem.url}}" alt="{{produto.nome}}" class="img-produto">
-                        </div>
-                        <div class="info-produto">
-                            <h3 title="{{produto.nome}}">{{ produto.nome }}</h3>
-                            <p class="descricao-produto">{{ produto.descricao }}</p>
-                            <button type="button" class="btn-ver-mais" data-nome="{{ produto.nome}}" data-descricao="{{produto.descricao}}">Ver mais</button>
-                            <div class="produto-footer">
-                                <span>R$ {{produto.preco }}</span>
-                                <a href="{{produto.link}}" target="_blank">Ver Produto</a>
-                            </div>
-                        </div>
-                    </li>
-                    {% empty %}
-                    <p>Nenhum produto foi cadastrado ainda.</p>
-                    {% endfor %}
-                </ul>
-            </div>
-            
-            <div class="modal-overlay" id="modalOverlay">
-                <div class="modal-box">
-                    <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
-                    <h3 id="modalTitulo"></h3>
-                    <p id="modalDescricao"></p>
-                </div>
-            </div>
+                <li class="{% if categoria_atual == 'hardware' %}ativo{% endif %}">
+                    <a href="{% url 'index_categoria' 'hardware' %}">Hardware</a>
+                </li>
+                <li class="{% if categoria_atual == 'outros' %}ativo{% endif %}">
+                    <a href="{% url 'index_categoria' 'outros' %}">Outros</a>
+                </li>
 
+                <form class="busca-container" method="get"
+                    action="{% if categoria_atual %}{% url 'index_categoria' categoria_atual %}{% else %}{% url 'index' %}{% endif %}">
+                    <input class="input-busca" type="text" name="busca" placeholder="Pesquisar" value="{{busca_atual}}">
+                    <button type="submit" class="btn-busca" aria-label="Pesquisar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+
+                <div class="redes-sociais">
+                    <a href="https://www.instagram.com/techfindsb?igsh=MW1sdnlsMWcyYmc5Yg%3D%3D&utm_source=qr"
+                        target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@techfindsb?_r=1&_t=ZS-98RH4hEadq1" target="_blank"
+                        aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+            </ul>
         </div>
-        <div id="rodape"> <!-- RODAPE -->
-            &copy; 2026 TechFindsB. Todos os direitos reservados. 
+
+        <div class="lista-produtos">
+            <ul>
+                {%for produto in produtos%}
+                <li>
+                    <div class="imagem-produto-wrapper">
+                        <img src="{{produto.imagem.url}}" alt="{{produto.nome}}" class="img-produto">
+                    </div>
+                    <div class="info-produto">
+                        <h3 title="{{produto.nome}}">{{ produto.nome }}</h3>
+                        <p class="descricao-produto">{{ produto.descricao }}</p>
+                        <button type="button" class="btn-ver-mais" data-nome="{{ produto.nome}}"
+                            data-descricao="{{produto.descricao}}">Ver mais</button>
+                        <div class="produto-footer">
+                            <span>R$ {{produto.preco }}</span>
+                            <a href="{{produto.link}}" target="_blank">Ver Produto</a>
+                        </div>
+                    </div>
+                </li>
+                {% empty %}
+                <p>Nenhum produto foi cadastrado ainda.</p>
+                {% endfor %}
+            </ul>
         </div>
-        <script src="{% static 'produtos/js/main.js' %}"></script>
-    </body>
+
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-box">
+                <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
+                <h3 id="modalTitulo"></h3>
+                <p id="modalDescricao"></p>
+            </div>
+        </div>
+
+    </div>
+    <div id="rodape"> <!-- RODAPE -->
+        &copy; 2026 TechFindsB. Todos os direitos reservados.
+    </div>
+    <script src="{% static 'produtos/js/main.js' %}"></script>
+</body>
+
 </html>

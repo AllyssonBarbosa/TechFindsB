@@ -5,6 +5,7 @@ class Produto(models.Model):
         ('perifericos', 'Periféricos'),
         ('casa_inteligente', 'Casa Inteligente'),
         ('gadgets', 'Gadgets'),
+        ('hardware', 'Hardware'),
         ('outros', 'Outros'),
     ]
     nome = models.CharField(max_length=100)

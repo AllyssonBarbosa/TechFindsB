@@ -61,11 +61,11 @@ body {
     flex-wrap: nowrap;
 }
 
-@media (max-width: 800px) {
+/* @media (max-width: 800px) {
     .menu-horizontal{
         justify-content: flex-start;
     }
-}
+} */
 
 ul {
     list-style: none;
@@ -236,6 +236,7 @@ a {
     justify-content: space-between;
     width: 26px;
     height: 20px;
+    padding: 12px;
     background: none;
     border: none;
     cursor: pointer;
@@ -249,7 +250,7 @@ a {
 }
 
 /* Mobile:menu vira hambúrguer, card viram duas colunas */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .menu-horizontal {
         flex-wrap: wrap;
         justify-content: space-between;
