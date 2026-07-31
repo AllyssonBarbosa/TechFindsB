@@ -4,7 +4,7 @@ class Produto(models.Model):
     CATEGORIA_CHOISES = [
         ('perifericos', 'Periféricos'),
         ('casa_inteligente', 'Casa Inteligente'),
-        ('gangsets', 'Gangsets'),
+        ('gadgets', 'Gadgets'),
         ('outros', 'Outros'),
     ]
     nome = models.CharField(max_length=100)

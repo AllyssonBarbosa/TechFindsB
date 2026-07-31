@@ -7,29 +7,33 @@
     <title>TechFindsB</title>
     <link rel="stylesheet" href="{% static 'produtos/css/style.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="{% static 'produtos/img/banner.png' %}">
 </head>
 
-    <body>
-        <div id="container">
-            <div id="banner">
-                <img src="{% static 'produtos/img/banner.png'%}" alt="Banner">
+<body>
+    <div id="container">
+        <div id="banner">
+            <img src="{% static 'produtos/img/banner.png'%}" alt="Banner">
                     
-            </div>
-
-            <div class="menu-horizontal">
-                <ul class="menu-itens">
-                    <li class="{% if not categoria_atual %}ativo{% endif %}">
-                        <a href="{% url 'index' %}">Todos</a>
-                    </li>
-                    <li class="{% if categoria_atual == 'perifericos' %}ativo{% endif %}">
-                        <a href="{% url 'index_categoria' 'perifericos' %}">Periféricos</a>
-                    </li>
-                    <li class="{% if categoria_atual == 'casa_inteligente' %}ativo{% endif %}">
-                        <a href="{% url 'index_categoria' 'casa_inteligente' %}">Casa Inteligente</a>
-                    </li>
-                    <li class="{% if categoria_atual == 'gangsets' %}ativo{% endif %}">
-                        <a href="{% url 'index_categoria' 'gangsets' %}">Gangsets</a>
-                    </li>
+        </div>
+        
+        <div class="menu-horizontal">
+            <button class="menu-toggle" aria-label="Abrir menu" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu-itens" id="menuItens">
+                <li class="{% if not categoria_atual %}ativo{% endif %}">
+                    <a href="{% url 'index' %}">Todos</a>
+                </li>
+                <li class="{% if categoria_atual == 'perifericos' %}ativo{% endif %}">
+                    <a href="{% url 'index_categoria' 'perifericos' %}">Periféricos</a>
+                </li>
+                <li class="{% if categoria_atual == 'casa_inteligente' %}ativo{% endif %}">
+                    <a href="{% url 'index_categoria' 'casa_inteligente' %}">Casa Inteligente</a>
+                </li>
+                <li class="{% if categoria_atual == 'gadgets' %}ativo{% endif %}">
+                    <a href="{% url 'index_categoria' 'gadgets' %}">Gadgets</a>
+                </li>
                     <li class="{% if categoria_atual == 'outros' %}ativo{% endif %}">
                         <a href="{% url 'index_categoria' 'outros' %}">Outros</a>
                     </li>
@@ -40,7 +44,7 @@
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
                     </form>
-               
+                    
                     <div class="redes-sociais">
                         <a href="https://www.instagram.com/techfindsb?igsh=MW1sdnlsMWcyYmc5Yg%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram">
                             <i class="fa-brands fa-instagram"></i>
@@ -51,32 +55,42 @@
                     </div>
                 </ul>
             </div>
-
+            
             <div class="lista-produtos">
                 <ul>
                     {%for produto in produtos%}
-                        <li>
+                    <li>
+                        <div class="imagem-produto-wrapper">
                             <img src="{{produto.imagem.url}}" alt="{{produto.nome}}" class="img-produto">
-                            <div class="info-produto">
-                                <h3>{{ produto.nome }}</h3>
-                                <p>{{ produto.descricao }}</p>
-                                <div class="produto-footer">
-                                    <span>R$ {{produto.preco }}</span>
-                                    <a href="{{produto.link}}" target="_blank">Ver Produto</a>
-                                </div>
-
+                        </div>
+                        <div class="info-produto">
+                            <h3 title="{{produto.nome}}">{{ produto.nome }}</h3>
+                            <p class="descricao-produto">{{ produto.descricao }}</p>
+                            <button type="button" class="btn-ver-mais" data-nome="{{ produto.nome}}" data-descricao="{{produto.descricao}}">Ver mais</button>
+                            <div class="produto-footer">
+                                <span>R$ {{produto.preco }}</span>
+                                <a href="{{produto.link}}" target="_blank">Ver Produto</a>
                             </div>
-                        </li>
+                        </div>
+                    </li>
                     {% empty %}
-                        <p>Nenhum produto foi cadastrado ainda.</p>
+                    <p>Nenhum produto foi cadastrado ainda.</p>
                     {% endfor %}
                 </ul>
             </div>
-
+            
+            <div class="modal-overlay" id="modalOverlay">
+                <div class="modal-box">
+                    <button type="button" class="modal-fechar" id="modalFechar" aria-label="Fechar">&times;</button>
+                    <h3 id="modalTitulo"></h3>
+                    <p id="modalDescricao"></p>
+                </div>
+            </div>
 
         </div>
         <div id="rodape"> <!-- RODAPE -->
             &copy; 2026 TechFindsB. Todos os direitos reservados. 
         </div>
+        <script src="{% static 'produtos/js/main.js' %}"></script>
     </body>
 </html>
